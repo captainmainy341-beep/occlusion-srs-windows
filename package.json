@@ -1,0 +1,50 @@
+{
+  "name": "occlusion-srs-windows",
+  "version": "1.0.0",
+  "description": "Occlusion SRS for Windows — PDF image-occlusion spaced repetition with FSRS-6",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node test/fsrs.test.mjs",
+    "build:win": "electron-builder --win portable --x64 --publish never"
+  },
+  "dependencies": {
+    "pdfjs-dist": "^4.10.38"
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.occlusionsrs.windows",
+    "productName": "Occlusion SRS",
+    "asar": false,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "package.json",
+      "node_modules/pdfjs-dist/build/pdf.min.mjs",
+      "node_modules/pdfjs-dist/build/pdf.worker.min.mjs"
+    ],
+    "extraResources": [
+      {
+        "from": "bundled-data",
+        "to": "bundled-data"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "artifactName": "Occlusion-SRS-Windows.exe"
+    },
+    "portable": {
+      "artifactName": "Occlusion-SRS-Windows.exe"
+    }
+  }
+}
